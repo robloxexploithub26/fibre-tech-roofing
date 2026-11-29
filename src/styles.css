@@ -280,11 +280,12 @@ h2 span { color: #3998ff; }
   .intro-stat { margin-top: 31px; }
   .section-heading { align-items: flex-start; gap: 18px; }
   .heading-note { display: none; }
-  .services-grid { grid-template-columns: repeat(2,1fr); }
-  .service-card,.service-card:nth-child(4),.service-card:nth-child(5),.service-card:nth-child(6),.service-card:nth-child(7) { grid-column: span 1; min-height: 230px; padding: 18px 16px; }
-  .service-card:last-child { grid-column: span 2; min-height: 195px; }
-  .service-card h3 { margin-top: 24px; font-size: 15px; }
-  .service-card p { font-size: 10px; }
+  .services-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  .service-card,.service-card:nth-child(4),.service-card:nth-child(5),.service-card:nth-child(6),.service-card:nth-child(7) { grid-column: span 1; min-height: 180px; padding: 16px 13px 32px; }
+  .service-card:last-child { grid-column: span 1; min-height: 180px; }
+  .service-card h3 { margin-top: 18px; font-size: 13px; line-height: 1.25; }
+  .service-card p { display: -webkit-box; overflow: hidden; font-size: 9px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .service-card-arrow { right: 11px; bottom: 10px; }
   .promise-section::before { display: none; }
   .promise-grid { gap: 32px; }
   .benefit-item { grid-template-columns: 25px 29px 1fr 18px; gap: 10px; }
@@ -329,10 +330,11 @@ h2 span { color: #3998ff; }
   h2 { font-size: 36px; }
   .intro-image-wrap { min-height: 290px; }
   .image-caption { right: 15px; left: 15px; font-size: 8px; }
-  .service-card,.service-card:nth-child(4),.service-card:nth-child(5),.service-card:nth-child(6),.service-card:nth-child(7) { min-height: 245px; padding: 16px 13px; }
-  .service-card:last-child { min-height: 195px; }
-  .service-card h3 { font-size: 14px; }
-  .service-card p { font-size: 9px; }
+  .service-card,.service-card:nth-child(4),.service-card:nth-child(5),.service-card:nth-child(6),.service-card:nth-child(7) { min-height: 170px; padding: 13px 10px 30px; }
+  .service-card:last-child { min-height: 170px; }
+  .service-card h3 { margin-top: 15px; font-size: 12px; }
+  .service-card p { font-size: 8px; }
+  .service-card-arrow { right: 9px; bottom: 9px; }
   .work-heading { display: block; }
   .work-heading .line-link { margin-top: 19px; font-size: 10px; }
   .projects-grid { grid-template-rows: 220px 170px; }
