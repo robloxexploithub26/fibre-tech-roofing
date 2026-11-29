@@ -17,7 +17,7 @@ const navigation = [
   ['About', '#about'],
   ['Services', '#services'],
   ['Our Work', '#work'],
-  ['Contact', '#contact'],
+  ['Contact', '/quote.html'],
 ]
 
 const projects = [
@@ -154,7 +154,7 @@ function App() {
               <p className="body-copy">
                 From traditional felt to EPDM rubber and GRP fibreglass, we explain the options and help you choose a system suited to your roof.
               </p>
-              <a className="line-link" href="#contact">Ask us about your roof <ArrowRight size={16} /></a>
+              <a className="line-link" href="/quote.html">Ask us about your roof <ArrowRight size={16} /></a>
               <div className="intro-stat">
                 <span className="stat-number">FTR<span>.</span></span>
                 <span>Specialists in flat roofing<br />for homes and businesses</span>
@@ -173,10 +173,12 @@ function App() {
               <p className="heading-note">GRP fibreglass, traditional felt<br />and EPDM rubber roofing systems.</p>
             </motion.div>
             <div className="services-grid">
-              {services.map(({ number, title, description, icon: Icon }, index) => (
-                <motion.article
+              {services.map(({ number, title, description, icon: Icon, href }, index) => (
+                <motion.a
                   className="service-card"
+                  href={href}
                   key={title}
+                  aria-label={`${title}: ${description}`}
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.2 }}
@@ -185,8 +187,8 @@ function App() {
                   <div className="service-top"><span>{number}</span><Icon size={20} strokeWidth={1.6} /></div>
                   <h3>{title}</h3>
                   <p>{description}</p>
-                  <a href="#contact" aria-label={`Enquire about ${title}`}><ArrowUpRight size={18} /></a>
-                </motion.article>
+                  <span className="service-card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
+                </motion.a>
               ))}
             </div>
           </div>
@@ -220,13 +222,13 @@ function App() {
                 <p className="eyebrow eyebrow-blue">A FEW RECENT PROJECTS</p>
                 <h2>Recent <span>projects.</span></h2>
               </div>
-              <a className="line-link" href="#contact">Discuss your project <ArrowRight size={16} /></a>
+              <a className="line-link" href="/quote.html">Discuss your project <ArrowRight size={16} /></a>
             </motion.div>
             <div className="projects-grid">
               {projects.map(({ category, title, image, className }, index) => (
                 <motion.a
                   className={`project-card ${className}`}
-                  href="#contact"
+                  href="/quote.html"
                   key={title}
                   initial="hidden"
                   whileInView="visible"
