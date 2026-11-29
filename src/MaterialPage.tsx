@@ -17,6 +17,7 @@ export default function MaterialPage({ material }: { material?: RoofingMaterial 
   if (!material) return <MaterialNotFound />
 
   const MaterialIcon = material.icon
+  const quoteHref = `/quote.html?service=${encodeURIComponent(material.title)}`
 
   return (
     <div className="site-shell">
@@ -27,9 +28,9 @@ export default function MaterialPage({ material }: { material?: RoofingMaterial 
           </a>
           <nav className="material-nav" aria-label="Material page navigation">
             <a href="/#services">Roofing systems</a>
-            <a href="/quote.html">Contact</a>
+            <a href={quoteHref}>Contact</a>
           </nav>
-          <a className="button button-small header-quote" href="/quote.html">
+          <a className="button button-small header-quote" href={quoteHref}>
             Get a Quote <ArrowUpRight size={15} />
           </a>
         </div>
@@ -50,8 +51,8 @@ export default function MaterialPage({ material }: { material?: RoofingMaterial 
                 <h1>{material.headline}<br /><span>{material.highlight}</span></h1>
                 <p className="body-copy">{material.intro}</p>
                 <div className="material-actions">
-                  <a className="button" href="/quote.html">Ask about this system <ArrowRight size={17} /></a>
-                  <a className="text-link" href="/quote.html">Get a free quote <ArrowUpRight size={15} /></a>
+                  <a className="button" href={quoteHref}>Ask about this system <ArrowRight size={17} /></a>
+                  <a className="text-link" href={quoteHref}>Get a free quote <ArrowUpRight size={15} /></a>
                 </div>
               </motion.div>
 
@@ -126,7 +127,7 @@ export default function MaterialPage({ material }: { material?: RoofingMaterial 
               <h2>Not sure which system <span>to choose?</span></h2>
               <p>Tell us about your roof and we’ll talk through the options with you.</p>
             </div>
-            <a className="button" href="/quote.html">Request a free quote <ArrowRight size={17} /></a>
+            <a className="button" href={quoteHref}>Request a free quote <ArrowRight size={17} /></a>
           </div>
         </section>
       </main>

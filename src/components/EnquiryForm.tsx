@@ -13,6 +13,8 @@ const reveal = {
 
 export function EnquiryForm() {
   const [status, setStatus] = useState<EnquiryStatus>('idle')
+  const requestedService = new URLSearchParams(window.location.search).get('service')
+  const initialService = services.find(({ title }) => title === requestedService)?.title ?? ''
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -70,7 +72,7 @@ export function EnquiryForm() {
       <input type="hidden" name="_subject" value="Website enquiry - Fibre Tech Roofing" />
       <label>Service required
         <span className="select-wrap">
-          <select name="service" defaultValue="" required>
+          <select name="service" defaultValue={initialService} required>
             <option value="" disabled>Select a service</option>
             {services.map(({ title }) => <option key={title} value={title}>{title}</option>)}
             <option value="Not sure yet">Not sure yet</option>

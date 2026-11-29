@@ -163,6 +163,22 @@ function App() {
           </div>
         </section>
 
+        <section className="contact-section section-pad" id="contact">
+          <div className="page-width contact-grid">
+            <motion.div className="contact-intro" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
+              <p className="eyebrow eyebrow-blue">LET’S TALK ROOFING</p>
+              <h2>Get a <span>quote.</span></h2>
+              <p className="body-copy">Share a few details about your roof and we’ll get back to you to arrange a free quote.</p>
+              <div className="contact-details">
+                <a href={`tel:${site.phone.replaceAll(' ', '')}`}><span>CALL US</span>{site.phone}<ArrowUpRight size={16} /></a>
+                <a href={`mailto:${site.email}`}><span>EMAIL US</span>{site.email}<ArrowUpRight size={16} /></a>
+              </div>
+              <p className="contact-service-area">{site.serviceArea}</p>
+            </motion.div>
+            <EnquiryForm />
+          </div>
+        </section>
+
         <section className="services-section section-pad" id="services">
           <div className="page-width">
             <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
@@ -248,21 +264,6 @@ function App() {
           </div>
         </section>
 
-        <section className="contact-section section-pad" id="contact">
-          <div className="page-width contact-grid">
-            <motion.div className="contact-intro" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
-              <p className="eyebrow eyebrow-blue">LET’S TALK ROOFING</p>
-              <h2>Get a <span>quote.</span></h2>
-              <p className="body-copy">Share a few details about your roof and we’ll get back to you to arrange a free quote.</p>
-              <div className="contact-details">
-                <a href={`tel:${site.phone.replaceAll(' ', '')}`}><span>CALL US</span>{site.phone}<ArrowUpRight size={16} /></a>
-                <a href={`mailto:${site.email}`}><span>EMAIL US</span>{site.email}<ArrowUpRight size={16} /></a>
-              </div>
-              <p className="contact-service-area">{site.serviceArea}</p>
-            </motion.div>
-            <EnquiryForm />
-          </div>
-        </section>
       </main>
 
       <footer className="site-footer">
