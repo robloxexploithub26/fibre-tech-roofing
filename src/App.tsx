@@ -1,18 +1,15 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronDown,
   Menu,
-  ShieldCheck,
-  Sparkles,
-  ThumbsUp,
-  Wrench,
   X,
 } from 'lucide-react'
+import { EnquiryForm } from './components/EnquiryForm'
+import { services } from './config/services'
 import { site } from './config/site'
 
 const navigation = [
@@ -21,39 +18,6 @@ const navigation = [
   ['Services', '#services'],
   ['Our Work', '#work'],
   ['Contact', '#contact'],
-]
-
-const services = [
-  {
-    number: '01',
-    title: 'GRP Fibreglass Roofing',
-    description: 'A seamless fibreglass roof that protects against rain and everyday wear.',
-    icon: Sparkles,
-  },
-  {
-    number: '02',
-    title: 'Flat Roof Repairs',
-    description: 'We find the source of leaks and repair damage with care.',
-    icon: Wrench,
-  },
-  {
-    number: '03',
-    title: 'Roof Replacements',
-    description: 'Remove the old roof and fit a reliable new system.',
-    icon: ArrowUpRight,
-  },
-  {
-    number: '04',
-    title: 'Roof Maintenance',
-    description: 'Regular checks help find small problems before they grow.',
-    icon: ShieldCheck,
-  },
-  {
-    number: '05',
-    title: 'Commercial Roofing',
-    description: 'Flat roof work for shops, offices and other commercial buildings.',
-    icon: ThumbsUp,
-  },
 ]
 
 const projects = [
@@ -104,7 +68,7 @@ const revealFromSide = {
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
   return (
-    <a className={`brand${inverse ? ' brand-inverse' : ''}`} href="#home" aria-label="Fibre Tech Roofing home">
+    <a className={`brand${inverse ? ' brand-inverse' : ''}`} href="/#home" aria-label="Fibre Tech Roofing home">
       <img className="brand-image" src="/ftr-logo.png" alt={`${site.name} logo`} />
     </a>
   )
@@ -112,41 +76,6 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [enquiryStatus, setEnquiryStatus] = useState<'idle' | 'sending' | 'success' | 'error' | 'unconfigured'>('idle')
-
-  async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = event.currentTarget
-
-    if (!site.formspreeEndpoint) {
-      setEnquiryStatus('unconfigured')
-      return
-    }
-
-    setEnquiryStatus('sending')
-
-    let response: Response
-    try {
-      response = await fetch(site.formspreeEndpoint, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      })
-    } catch (error) {
-      console.error('Unable to reach Formspree.', error)
-      setEnquiryStatus('error')
-      return
-    }
-
-    if (!response.ok) {
-      console.error(`Formspree rejected the enquiry (HTTP ${response.status}).`)
-      setEnquiryStatus('error')
-      return
-    }
-
-    form.reset()
-    setEnquiryStatus('success')
-  }
 
   return (
     <div className="site-shell">
@@ -159,11 +88,11 @@ function App() {
                 {label}
               </a>
             ))}
-            <a className="button button-small nav-quote" href="#contact" onClick={() => setMenuOpen(false)}>
+            <a className="button button-small nav-quote" href="/quote.html" onClick={() => setMenuOpen(false)}>
               Get a Quote <ArrowUpRight size={15} />
             </a>
           </nav>
-          <a className="button button-small header-quote" href="#contact">
+          <a className="button button-small header-quote" href="/quote.html">
             Get a Quote <ArrowUpRight size={15} />
           </a>
           <button
@@ -191,7 +120,7 @@ function App() {
                 Clear advice and reliable work from start to finish.
               </motion.p>
               <motion.div className="hero-actions" variants={reveal}>
-                <a className="button" href="#contact">Request a free quote <ArrowRight size={17} /></a>
+                <a className="button" href="/quote.html">Request a free quote <ArrowRight size={17} /></a>
                 <a className="text-link" href="#services">Explore our services <ArrowDown size={16} /></a>
               </motion.div>
             </motion.div>
@@ -329,49 +258,7 @@ function App() {
               </div>
               <p className="contact-service-area">{site.serviceArea}</p>
             </motion.div>
-            <motion.form className="enquiry-form" onSubmit={submitEnquiry} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
-              <div className="form-heading">
-                <span>01 / ENQUIRY</span>
-                <p>Request a free quote</p>
-              </div>
-              <div className="form-row">
-                <label>Name<input name="name" type="text" placeholder="Your name" autoComplete="name" required /></label>
-                <label>Phone<input name="phone" type="tel" placeholder="Your phone number" autoComplete="tel" required /></label>
-              </div>
-              <label>Email address<input name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></label>
-              <input type="hidden" name="_subject" value="Website enquiry - Fibre Tech Roofing" />
-              <label>Service required
-                <span className="select-wrap">
-                  <select name="service" defaultValue="" required>
-                    <option value="" disabled>Select a service</option>
-                    {services.map(({ title }) => <option key={title} value={title}>{title}</option>)}
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                  <ChevronDown size={16} />
-                </span>
-              </label>
-              <label>How can we help?<textarea name="message" rows={3} placeholder="A few details about your project..." required /></label>
-              <button className="button form-submit" type="submit" disabled={enquiryStatus === 'sending'}>
-                {enquiryStatus === 'sending' ? 'Sending...' : 'Send your enquiry'} <ArrowRight size={17} />
-              </button>
-              {enquiryStatus !== 'idle' && (
-                <p className={`form-status form-status-${enquiryStatus}`} role="status" aria-live="polite">
-                  {enquiryStatus === 'sending' && 'Sending your enquiry...'}
-                  {enquiryStatus === 'success' && 'Thanks, your enquiry has been sent. We’ll be in touch.'}
-                  {enquiryStatus === 'unconfigured' && (
-                    <>Online enquiries are being set up. Please email us at <a href={`mailto:${site.email}`}>{site.email}</a>.</>
-                  )}
-                  {enquiryStatus === 'error' && (
-                    <>We couldn’t send your enquiry just now. Please email us at <a href={`mailto:${site.email}`}>{site.email}</a>.</>
-                  )}
-                </p>
-              )}
-              <p className="form-note">
-                {site.formspreeEndpoint
-                  ? 'Your enquiry is sent via Formspree to the FTR team.'
-                  : <>Online form setup is pending. Email us at <a href={`mailto:${site.email}`}>{site.email}</a> in the meantime.</>}
-              </p>
-            </motion.form>
+            <EnquiryForm />
           </div>
         </section>
       </main>
@@ -395,7 +282,7 @@ function App() {
               <span className="footer-label">GET IN TOUCH</span>
               <a href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
               <a href={`mailto:${site.email}`}>{site.email}</a>
-              <a className="footer-cta" href="#contact">Request a quote <ArrowUpRight size={16} /></a>
+              <a className="footer-cta" href="/quote.html">Request a quote <ArrowUpRight size={16} /></a>
             </div>
           </div>
           <div className="footer-bottom">

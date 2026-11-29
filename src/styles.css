@@ -161,6 +161,22 @@ h2 span { color: #3998ff; }
 .form-status a { color: #6bb2ff; text-decoration: underline; text-underline-offset: 3px; }
 .form-note { margin: 12px 0 0; color: #75808d; font-size: 9px; text-align: center; }
 
+.quote-page { min-height: calc(100vh - 65px); padding: 132px 0 76px; background: radial-gradient(ellipse at 12% 18%,rgba(28,92,155,.16),transparent 38%),#080b10; }
+.quote-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(42px,8vw,110px); align-items: start; }
+.quote-intro { padding-top: 20px; }
+.quote-intro h1 { max-width: 470px; margin-bottom: 20px; font-size: clamp(46px,5.2vw,68px); line-height: 1.02; letter-spacing: -.07em; font-weight: 800; }
+.quote-intro h1 span { color: #3d9bff; }
+.quote-intro .body-copy { max-width: 430px; }
+.quote-reasons { display: grid; gap: 16px; margin: 30px 0 0; padding: 0; list-style: none; }
+.quote-reasons li { display: flex; align-items: center; gap: 12px; color: #d3d9e2; font-size: 12px; }
+.quote-reasons svg { flex: 0 0 auto; color: #55a6ff; }
+.quote-contact-details { margin-top: 32px; }
+.quote-home-link { display: inline-flex; }
+.quote-footer { padding: 18px 0; border-top: 1px solid #232a33; background: #07090d; color: #788391; font-size: 9px; }
+.quote-footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.quote-footer-inner a { display: inline-flex; align-items: center; gap: 7px; color: #a6b0bd; }
+.quote-footer-inner svg { color: #58aaff; }
+
 .site-footer { padding: 52px 0 18px; background: #07090d; }
 .footer-main { display: grid; grid-template-columns: 1.25fr .75fr 1.1fr 1fr; gap: 36px; padding-bottom: 40px; }
 .brand-inverse { margin-bottom: 20px; }
@@ -235,6 +251,10 @@ h2 span { color: #3998ff; }
   .project-arrow { right: 13px; bottom: 15px; width: 25px; height: 25px; }
   .contact-grid { gap: 38px; }
   .enquiry-form { padding: 22px 18px; }
+  .quote-page { padding: 105px 0 54px; }
+  .quote-grid { grid-template-columns: 1fr; gap: 34px; }
+  .quote-intro { padding-top: 4px; }
+  .quote-intro h1 { font-size: clamp(44px,10vw,58px); }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 34px 20px; }
   .footer-brand-block { grid-column: span 2; }
   .footer-bottom { align-items: flex-start; flex-wrap: wrap; gap: 10px 20px; padding: 16px 0; }
@@ -259,6 +279,7 @@ h2 span { color: #3998ff; }
   .projects-grid { grid-template-rows: 220px 170px; }
   .form-row { flex-direction: column; gap: 0; }
   .form-heading p { font-size: 15px; }
+  .quote-footer-inner { align-items: flex-start; flex-direction: column; }
   .footer-main { gap: 30px 15px; }
 }
 
