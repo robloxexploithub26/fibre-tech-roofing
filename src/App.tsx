@@ -152,7 +152,7 @@ function App() {
                 We install, repair and replace flat roofs for homes and businesses.
               </p>
               <p className="body-copy">
-                We use quality materials, explain your options clearly, and keep you informed from quote to completion.
+                From traditional felt to EPDM rubber and GRP fibreglass, we explain the options and help you choose a system suited to your roof.
               </p>
               <a className="line-link" href="#contact">Ask us about your roof <ArrowRight size={16} /></a>
               <div className="intro-stat">
@@ -170,7 +170,7 @@ function App() {
                 <p className="eyebrow eyebrow-blue">WHAT WE DO</p>
                 <h2>How we can <span>help.</span></h2>
               </div>
-              <p className="heading-note">The right solution for your roof,<br />delivered with care at every stage.</p>
+              <p className="heading-note">GRP fibreglass, traditional felt<br />and EPDM rubber roofing systems.</p>
             </motion.div>
             <div className="services-grid">
               {services.map(({ number, title, description, icon: Icon }, index) => (
