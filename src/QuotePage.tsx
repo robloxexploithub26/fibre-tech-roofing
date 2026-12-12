@@ -18,7 +18,7 @@ export default function QuotePage() {
           <a className="brand" href="/#home" aria-label="Fibre Tech Roofing home">
             <img className="brand-image" src="/ftr-logo.png" alt={`${site.name} logo`} />
           </a>
-          <a className="button button-small quote-home-link" href="/">
+          <a className="quote-home-link" href="/">
             <ArrowLeft size={15} /> Back to home
           </a>
         </div>

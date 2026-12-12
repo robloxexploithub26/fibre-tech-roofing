@@ -28,7 +28,7 @@ a { color: inherit; text-decoration: none; }
 .site-header { position: fixed; z-index: 20; inset: 0 0 auto; height: 82px; border-bottom: 1px solid rgba(255,255,255,.14); background: rgba(7,10,16,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .header-inner { width: min(1360px, calc(100% - 80px)); height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
-.brand-image { display: block; width: 152px; height: 80px; object-fit: contain; object-position: left center; image-rendering: auto; }
+.brand-image { display: block; width: 142px; height: 70px; object-fit: contain; object-position: left center; image-rendering: auto; }
 .main-nav { display: flex; align-items: center; gap: 35px; margin-left: auto; margin-right: 35px; }
 .main-nav > a:not(.button) { position: relative; color: #d3d9e2; font-size: 12px; transition: color .2s ease; }
 .main-nav > a:not(.button)::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ''; background: #3998ff; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
@@ -37,8 +37,8 @@ a { color: inherit; text-decoration: none; }
 .material-nav { display: flex; align-items: center; gap: 30px; margin-left: auto; margin-right: 12px; color: #d3d9e2; font-size: 11px; }
 .material-nav a { transition: color .2s ease; }
 .material-nav a:hover { color: #5bacff; }
-.button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 22px; padding: 0 20px; border: 1px solid #2289ff; background: #1679ec; color: #fff; font-size: 12px; font-weight: 700; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
-.button:hover { background: #3095ff; border-color: #54aaff; transform: translateY(-2px); }
+.button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 22px; padding: 0 20px; border: 1px solid #2289ff; border-radius: 8px; background: #1679ec; box-shadow: 0 8px 24px rgba(22,121,236,.16); color: #fff; font-size: 12px; font-weight: 700; transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.button:hover { background: #3095ff; border-color: #54aaff; box-shadow: 0 12px 30px rgba(22,121,236,.24); transform: translateY(-2px); }
 .button svg { transition: transform .2s ease; }
 .button:hover svg { transform: translateX(3px); }
 .button-small { min-height: 40px; padding: 0 15px; gap: 12px; font-size: 11px; }
@@ -142,17 +142,17 @@ h2 span { color: #3998ff; }
 .contact-details a span { width: 69px; color: #7c8998; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
 .contact-details a svg { margin-left: auto; color: #5aaaff; }
 .contact-service-area { margin-top: 16px; color: #7e8997; font-size: 10px; }
-.enquiry-form { padding: 27px; border: 1px solid #252f3b; background: #111821; }
+.enquiry-form { padding: 27px; border: 1px solid #252f3b; border-radius: 14px; background: linear-gradient(145deg,#141d28,#101720 72%); box-shadow: 0 20px 60px rgba(0,0,0,.2); }
 .form-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid #29323e; }
 .form-heading > span { color: #55a6ff; font-size: 8px; font-weight: 700; letter-spacing: 1.5px; }
 .form-heading p { margin: 0; font: 600 17px 'Manrope',sans-serif; }
 .enquiry-form label { display: flex; flex: 1; flex-direction: column; gap: 9px; margin-bottom: 17px; color: #b7c0cc; font-size: 9px; font-weight: 600; letter-spacing: .2px; }
 .form-row { display: flex; gap: 15px; }
-.enquiry-form input,.enquiry-form select,.enquiry-form textarea { width: 100%; border: 1px solid #29333f; border-radius: 0; outline: 0; background: #0c1118; color: #f3f6fa; font-size: 11px; letter-spacing: 0; transition: border-color .2s; }
+.enquiry-form input,.enquiry-form select,.enquiry-form textarea { width: 100%; border: 1px solid #29333f; border-radius: 7px; outline: 0; background: #0c1118; color: #f3f6fa; font-size: 11px; letter-spacing: 0; transition: border-color .2s, box-shadow .2s; }
 .enquiry-form input,.enquiry-form select { height: 43px; padding: 0 12px; }
 .enquiry-form textarea { min-height: 83px; padding: 12px; resize: vertical; }
 .enquiry-form input::placeholder,.enquiry-form textarea::placeholder { color: #687483; }
-.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus { border-color: #388fed; }
+.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus { border-color: #388fed; box-shadow: 0 0 0 3px rgba(56,143,237,.14); }
 .select-wrap { position: relative; display: block; }
 .select-wrap select { appearance: none; color: #8994a2; }
 .select-wrap select:valid { color: #f3f6fa; }
@@ -175,7 +175,10 @@ h2 span { color: #3998ff; }
 .quote-reasons li { display: flex; align-items: center; gap: 12px; color: #d3d9e2; font-size: 12px; }
 .quote-reasons svg { flex: 0 0 auto; color: #55a6ff; }
 .quote-contact-details { margin-top: 32px; }
-.quote-home-link { display: inline-flex; }
+.quote-home-link { display: inline-flex; align-items: center; gap: 9px; padding: 8px 0; color: #aab4c2; font-size: 11px; transition: color .2s; }
+.quote-home-link:hover { color: #fff; }
+.quote-home-link svg { color: #58aaff; transition: transform .2s; }
+.quote-home-link:hover svg { transform: translateX(-3px); }
 .quote-footer { padding: 18px 0; border-top: 1px solid #232a33; background: #07090d; color: #788391; font-size: 9px; }
 .quote-footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .quote-footer-inner a { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: #a6b0bd; overflow-wrap: anywhere; }
@@ -191,13 +194,13 @@ h2 span { color: #3998ff; }
 .material-hero h1 span { color: #3d9bff; }
 .material-hero-copy .body-copy { max-width: 520px; font-size: 13px; }
 .material-actions { display: flex; align-items: center; gap: 23px; margin-top: 27px; }
-.material-feature-card { min-height: 310px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 31px; border: 1px solid #27313d; background: linear-gradient(145deg,rgba(18,27,39,.96),rgba(10,14,20,.96)); }
-.material-feature-label,.material-feature-foot,.material-info-number { color: #69adf7; font-size: 8px; font-weight: 700; letter-spacing: 1.7px; }
-.material-icon { width: 70px; height: 70px; display: grid; place-items: center; margin: 31px 0 22px; border: 1px solid rgba(75,158,255,.4); background: rgba(24,113,206,.1); color: #62adff; }
-.material-feature-card h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.7px; }
-.material-feature-card p { margin: 0 0 28px; color: #9ea9b7; font-size: 11px; line-height: 1.7; }
-.material-feature-foot { color: #8390a0; font-size: 7px; }
-.material-feature-foot span { margin: 0 7px; color: #55a6ff; }
+.material-photo { min-width: 0; margin: 0; overflow: hidden; border: 1px solid #27313d; border-radius: 12px; background: #101720; box-shadow: 0 22px 60px rgba(0,0,0,.22); }
+.material-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.material-photo:hover img { transform: scale(1.025); }
+.material-photo figcaption { padding: 10px 13px; color: #8390a0; font-size: 9px; line-height: 1.5; }
+.material-photo figcaption a { color: #7dbaff; text-decoration: underline; text-underline-offset: 2px; }
+.material-photo figcaption a:hover { color: #fff; }
+.material-info-number { color: #69adf7; font-size: 8px; font-weight: 700; letter-spacing: 1.7px; }
 .material-details { background: #0c1118; }
 .material-section-heading { margin-bottom: 32px; }
 .material-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
@@ -310,8 +313,6 @@ h2 span { color: #3998ff; }
   .material-hero-grid { grid-template-columns: 1fr; gap: 34px; }
   .material-hero h1 { font-size: clamp(42px,10vw,58px); }
   .material-hero-copy .body-copy { font-size: 12px; }
-  .material-feature-card { min-height: 250px; padding: 24px; }
-  .material-icon { margin: 22px 0 17px; }
   .material-info-grid,.material-points-grid { grid-template-columns: 1fr; }
   .material-info-card { min-height: 0; padding: 21px; }
   .material-cta { align-items: flex-start; flex-direction: column; gap: 25px; }

@@ -17,7 +17,6 @@ function MaterialNotFound() {
 export default function MaterialPage({ material }: { material?: RoofingMaterial }) {
   if (!material) return <MaterialNotFound />
 
-  const MaterialIcon = material.icon
   const quoteHref = `/quote.html?service=${encodeURIComponent(material.title)}`
 
   return (
@@ -57,18 +56,24 @@ export default function MaterialPage({ material }: { material?: RoofingMaterial 
                 </div>
               </motion.div>
 
-              <motion.div
-                className="material-feature-card"
+              <motion.figure
+                className="material-photo"
                 initial={{ opacity: 0, x: 18 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.55, delay: 0.12, ease: 'easeOut' }}
               >
-                <span className="material-feature-label">FLAT ROOFING MATERIAL</span>
-                <div className="material-icon"><MaterialIcon size={34} strokeWidth={1.4} /></div>
-                <h2>{material.title}</h2>
-                <p>One of the roofing options we can discuss for your property.</p>
-                <span className="material-feature-foot">ASSESSMENT FIRST <span>•</span> CLEAR ADVICE</span>
-              </motion.div>
+                <img src={material.photo.src} alt={material.photo.alt} />
+                <figcaption>
+                  Photo by{' '}
+                  <a href={material.photo.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {material.photo.author}
+                  </a>
+                  {', resized · '}
+                  <a href={material.photo.licenseUrl} target="_blank" rel="noopener noreferrer">
+                    {material.photo.license}
+                  </a>
+                </figcaption>
+              </motion.figure>
             </div>
           </div>
         </section>

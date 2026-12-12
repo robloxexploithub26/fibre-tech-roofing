@@ -1,4 +1,11 @@
-import { CircleDot, Layers, Sparkles, type LucideIcon } from 'lucide-react'
+export type RoofingPhoto = {
+  src: string
+  alt: string
+  author: string
+  sourceUrl: string
+  license: string
+  licenseUrl: string
+}
 
 export type RoofingMaterial = {
   slug: string
@@ -11,13 +18,21 @@ export type RoofingMaterial = {
   whereItMayFit: string
   reasonsToConsider: string[]
   considerations: string[]
-  icon: LucideIcon
+  photo: RoofingPhoto
 }
 
 export const roofingMaterials: RoofingMaterial[] = [
   {
     slug: 'grp-fibreglass-roofing',
     title: 'GRP Fibreglass Roofing',
+    photo: {
+      src: '/images/materials/grp-fibreglass.jpg',
+      alt: 'A completed GRP fibreglass flat roof beside a brick building.',
+      author: 'Crownbuild',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:GRP_fibreglass_flat_roofing_Halifax.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     eyebrow: 'FLAT ROOFING SYSTEMS / GRP',
     headline: 'A continuous finish.',
     highlight: 'GRP fibreglass.',
@@ -36,11 +51,18 @@ export const roofingMaterials: RoofingMaterial[] = [
       'Preparation and detailing around edges and outlets are important',
       'Suitability depends on the roof and the specific system selected',
     ],
-    icon: Sparkles,
   },
   {
     slug: 'felt-roofing',
     title: 'Felt Roofing',
+    photo: {
+      src: '/images/materials/felt-roofing.jpg',
+      alt: 'A flat roof covered with bitumen felt.',
+      author: 'Htm',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Flat_roof_bitumen_felt.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     eyebrow: 'FLAT ROOFING SYSTEMS / BITUMEN FELT',
     headline: 'A traditional flat-roof option.',
     highlight: 'Bitumen felt.',
@@ -59,11 +81,18 @@ export const roofingMaterials: RoofingMaterial[] = [
       'The deck and any existing roof layers should be checked',
       'Maintenance needs and expected lifespan depend on the chosen system and conditions',
     ],
-    icon: Layers,
   },
   {
     slug: 'epdm-rubber-roofing',
     title: 'EPDM Rubber Roofing',
+    photo: {
+      src: '/images/materials/epdm-rubber.jpg',
+      alt: 'An EPDM rubber membrane laid across a flat roof.',
+      author: 'KVDP',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:FinishedEPDMcoveredRoof.jpg',
+      license: 'Public domain',
+      licenseUrl: 'https://commons.wikimedia.org/wiki/File:FinishedEPDMcoveredRoof.jpg#Licensing',
+    },
     eyebrow: 'FLAT ROOFING SYSTEMS / EPDM',
     headline: 'Flexible membrane roofing.',
     highlight: 'EPDM rubber.',
@@ -82,7 +111,6 @@ export const roofingMaterials: RoofingMaterial[] = [
       'Sheet layout and joint details depend on the roof dimensions',
       'Compatibility with existing roof layers should be assessed before work',
     ],
-    icon: CircleDot,
   },
 ]
 
