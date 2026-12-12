@@ -8,7 +8,9 @@ declare global {
   }
 }
 
-const websiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID?.trim()
+const websiteId =
+  import.meta.env.VITE_UMAMI_WEBSITE_ID?.trim() ||
+  'ecc40391-392e-4839-a000-cabc22ee8964'
 const domains = import.meta.env.VITE_UMAMI_DOMAINS?.trim()
 const pendingQuoteServices: string[] = []
 
