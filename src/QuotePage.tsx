@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react'
+import { analyticsDashboardUrl } from './analytics'
 import { EnquiryForm } from './components/EnquiryForm'
 import { site } from './config/site'
 
@@ -60,6 +61,7 @@ export default function QuotePage() {
         <div className="page-width quote-footer-inner">
           <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
           <a href="/">Fibre Tech Roofing <ArrowUpRight size={14} /></a>
+          <a href={analyticsDashboardUrl} target="_blank" rel="noopener noreferrer">Admin panel <ArrowUpRight size={14} /></a>
         </div>
       </footer>
     </div>

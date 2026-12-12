@@ -8,6 +8,7 @@ import {
   Menu,
   X,
 } from 'lucide-react'
+import { analyticsDashboardUrl } from './analytics'
 import { EnquiryForm } from './components/EnquiryForm'
 import { services } from './config/services'
 import { site } from './config/site'
@@ -291,6 +292,7 @@ function App() {
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
             <span>CRAFTED WITH CARE <span className="footer-dot">●</span> BUILT TO LAST</span>
+            <a href={analyticsDashboardUrl} target="_blank" rel="noopener noreferrer">ADMIN PANEL ↗</a>
             <a href="#home">BACK TO TOP ↑</a>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from 'lucide-react'
+import { analyticsDashboardUrl } from './analytics'
 import type { RoofingMaterial } from './config/materials'
 import { site } from './config/site'
 
@@ -136,6 +137,7 @@ export default function MaterialPage({ material }: { material?: RoofingMaterial 
         <div className="page-width quote-footer-inner">
           <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
           <a href={`mailto:${site.email}`}>{site.email} <ArrowUpRight size={14} /></a>
+          <a href={analyticsDashboardUrl} target="_blank" rel="noopener noreferrer">Admin panel <ArrowUpRight size={14} /></a>
         </div>
       </footer>
     </div>

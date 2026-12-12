@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
+import { trackQuoteSubmission } from '../analytics'
 import { services } from '../config/services'
 import { site } from '../config/site'
 
@@ -26,12 +27,14 @@ export function EnquiryForm() {
     }
 
     setStatus('sending')
+    const formData = new FormData(form)
+    const selectedService = formData.get('service')
 
     let response: Response
     try {
       response = await fetch(site.formspreeEndpoint, {
         method: 'POST',
-        body: new FormData(form),
+        body: formData,
         headers: { Accept: 'application/json' },
       })
     } catch (error) {
@@ -46,6 +49,7 @@ export function EnquiryForm() {
       return
     }
 
+    if (typeof selectedService === 'string') trackQuoteSubmission(selectedService)
     form.reset()
     setStatus('success')
   }
